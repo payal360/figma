@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Retro textured placeholder
+  Size: 462 x 710 px
+  No text, no numbers, no watermark
+  Layers: vibrant neon green gradient base, halftone dots, film grain,
+  dusty speckles, soft glow, vignette, subtle RGB noise and slight inner shadow.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="462" height="710" viewBox="0 0 462 710" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Base neon green gradient -->
+    <linearGradient id="baseGrad" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#00d25a"/>
+      <stop offset="50%" stop-color="#00ff85"/>
+      <stop offset="100%" stop-color="#00c869"/>
+    </linearGradient>
+
+    <!-- Soft vignette -->
+    <radialGradient id="vignette" cx="50%" cy="40%" r="75%">
+      <stop offset="60%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.32"/>
+    </radialGradient>
+
+    <!-- Halftone dot pattern (subtle) -->
+    <pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="3" fill="#000" opacity="0.08" />
+    </pattern>
+
+    <!-- Fine halftone (larger, low-opacity) -->
+    <pattern id="halftone-large" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="5" fill="#000" opacity="0.06" />
+    </pattern>
+
+    <!-- Turbulence for grain/speckles -->
+    <filter id="grainFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" seed="8" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0" result="gns"/>
+      <feComponentTransfer in="gns" result="speck">
+        <feFuncA type="table" tableValues="0 0 0.02 0.06 0.12 0.02 0" />
+      </feComponentTransfer>
+      <feGaussianBlur stdDeviation="0.3" />
+    </filter>
+
+    <!-- Paper micro-grain -->
+    <filter id="microGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" stitchTiles="stitch" seed="4" result="n" />
+      <feColorMatrix type="saturate" values="0" result="mono" />
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0 0.12" />
+        <feFuncG type="table" tableValues="0 0.12" />
+        <feFuncB type="table" tableValues="0 0.12" />
+        <feFuncA type="table" tableValues="0 0.2" />
+      </feComponentTransfer>
+      <feGaussianBlur stdDeviation="0.4" />
+    </filter>
+
+    <!-- Soft inner shadow -->
+    <filter id="innerShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feOffset dx="0" dy="2" result="off" />
+      <feGaussianBlur in="off" stdDeviation="4" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="arithmetic" k2="1" k3="-1" result="inner" />
+      <feColorMatrix in="inner" type="matrix" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0   0 0 0 0.25 0" />
+      <feComposite in="SourceGraphic" in2="inner" operator="over" />
+    </filter>
+
+    <!-- Subtle RGB chromatic noise (shifted layers) -->
+    <filter id="rgbShift" x="-20%" y="-20%" width="140%" height="140%">
+      <!-- original -->
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0" result="base" />
+      <!-- red layer shifted -->
+      <feOffset in="base" dx="-0.6" dy="0" result="rOff" />
+      <feColorMatrix in="rOff" type="matrix" values="1 0 0 0 0   0 0 0 0 0   0 0 0 0 0   0 0 0 1 0" result="rCol" />
+      <!-- blue layer shifted -->
+      <feOffset in="base" dx="0.6" dy="0" result="bOff" />
+      <feColorMatrix in="bOff" type="matrix" values="0 0 0 0 0   0 0 0 0 0   0 0 1 0 0   0 0 0 1 0" result="bCol" />
+      <feBlend in="rCol" in2="bCol" mode="screen" result="rb" />
+      <feBlend in="base" in2="rb" mode="screen" />
+    </filter>
+
+    <!-- Slight embossed grain overlay for screen-print feel -->
+    <filter id="emboss" x="-20%" y="-20%" width="140%" height="140%">
+      <feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 9 -1 -1 -1 -1" divisor="1" />
+      <feGaussianBlur stdDeviation="0.4" result="e" />
+    </filter>
+  </defs>
+
+  <!-- Base layer -->
+  <rect width="462" height="710" fill="url(#baseGrad)" />
+
+  <!-- subtle paper micro-grain on top, low opacity -->
+  <rect width="462" height="710" fill="#fff" opacity="0.02" filter="url(#microGrain)" />
+
+  <!-- halftone tiled overlays for comic-book texture -->
+  <rect width="462" height="710" fill="url(#halftone)" opacity="0.07" />
+  <rect width="462" height="710" fill="url(#halftone-large)" opacity="0.04" transform="rotate(-6 231 355)" />
+
+  <!-- soft screen-print emboss to give poster finish -->
+  <rect width="462" height="710" fill="none" filter="url(#emboss)" opacity="0.06" />
+
+  <!-- scattered speckles / dust using turbulence mask -->
+  <rect width="462" height="710" fill="#000" opacity="0.04" filter="url(#grainFilter)" />
+
+  <!-- slight RGB noise for neon digital feel -->
+  <g filter="url(#rgbShift)" opacity="0.12">
+    <rect width="462" height="710" fill="url(#baseGrad)" />
+  </g>
+
+  <!-- vignette for depth -->
+  <rect width="462" height="710" fill="url(#vignette)" />
+
+  <!-- tiny distressed white speckles (hand-placed subtle dots) -->
+  <g fill="#ffffff" opacity="0.035">
+    <circle cx="28" cy="42" r="0.9" />
+    <circle cx="110" cy="78" r="0.6" />
+    <circle cx="220" cy="340" r="0.8" />
+    <circle cx="330" cy="590" r="0.7" />
+    <circle cx="410" cy="210" r="0.5" />
+    <circle cx="72" cy="480" r="0.6" />
+    <circle cx="200" cy="120" r="0.6" />
+    <circle cx="390" cy="86" r="0.7" />
+    <circle cx="260" cy="560" r="0.5" />
+  </g>
+
+  <!-- inner shadow / slight depth -->
+  <rect width="462" height="710" fill="transparent" filter="url(#innerShadow)" />
+
+</svg>
